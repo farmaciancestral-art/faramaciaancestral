@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmácia Ancestral | Saberes de Cura da Floresta na Aldeia Mutum</title>
+  <meta name="description" content="Investigação fotojornalística e documental conduzida por Michelle Costa e Erika Moura sobre os saberes tradicionais de cura do povo Yawanawá na Aldeia Mutum." />
+
+  <!-- Fontes Editoriais -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Vue 3 CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+  <style>
+    :root {
+      --forest-950: #0f1b12;
+      --forest-900: #16261a;
+      --forest-800: #213726;
+      --forest-700: #2f4b35;
+      --sage-300: #a8baa8;
+      --cream-50: #fbf9f4;
+      --cream-100: #f4efe4;
+      --cream-200: #e7decb;
+      --gold-400: #d4aa63;
+      --gold-500: #b9893d;
+      --ink-900: #1a221b;
+      --ink-700: #3d483e;
+      --ink-500: #667267;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-soft: 0 18px 45px rgba(15, 27, 18, 0.08);
+      --shadow-deep: 0 24px 60px rgba(10, 18, 12, 0.24);
+      --container: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream-50);
+      color: var(--ink-900);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    [v-cloak] {
+      display: none;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+      line-height: 1.12;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-500);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .eyebrow--light {
+      color: var(--gold-400);
+    }
+
+    /* ================= HEADER / NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 18px 0;
+      transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+      color: var(--cream-50);
+    }
+
+    .navbar--scrolled {
+      background: rgba(15, 27, 18, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 12px 0;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .brand__emblem {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(251, 249, 244, 0.86);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-400);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream-50);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--forest-950);
+      color: var(--cream-50);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      padding: 32px;
+    }
+
+    .mobile-drawer a {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .mobile-drawer__close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--cream-50);
+      font-size: 1.5rem;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 84px;
+      background: var(--forest-950);
+      color: var(--cream-50);
+      overflow: hidden;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      opacity: 0.48;
+      transform: scale(1.03);
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(212, 170, 99, 0.16), transparent 52%),
+        linear-gradient(180deg, rgba(15, 27, 18, 0.72) 0%, rgba(15, 27, 18, 0.56) 45%, rgba(15, 27, 18, 0.94) 100%);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 170, 99, 0.4);
+      background: rgba(15, 27, 18, 0.55);
+      backdrop-filter: blur(8px);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 24px;
+    }
+
+    .hero__title {
+      font-size: clamp(3.1rem, 7vw, 5.4rem);
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--cream-50);
+    }
+
+    .hero__subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold-400);
+      margin-bottom: 22px;
+    }
+
+    .hero__text {
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      color: rgba(251, 249, 244, 0.88);
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn--primary {
+      background: var(--gold-400);
+      color: var(--forest-950);
+      box-shadow: 0 12px 28px rgba(212, 170, 99, 0.28);
+    }
+
+    .btn--primary:hover {
+      background: #dfb976;
+    }
+
+    .btn--ghost {
+      border: 1px solid rgba(251, 249, 244, 0.35);
+      color: var(--cream-50);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn--dark {
+      background: var(--forest-900);
+      color: var(--cream-50);
+    }
+
+    .btn--dark:hover {
+      background: var(--forest-800);
+    }
+
+    .hero__stats {
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(251, 249, 244, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .hero__stat strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold-400);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero__stat span {
+      font-size: 0.85rem;
+      color: rgba(251, 249, 244, 0.72);
+    }
+
+    /* ================= STATUS BAR (LOADING / ERROR) ================= */
+    .status-banner {
+      background: var(--cream-100);
+      border-bottom: 1px solid var(--cream-200);
+      padding: 12px 0;
+      font-size: 0.88rem;
+      color: var(--ink-700);
+    }
+
+    .status-banner__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--cream-200);
+      border-top-color: var(--forest-800);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ================= SECTIONS ================= */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section--cream {
+      background: var(--cream-100);
+    }
+
+    .section--dark {
+      background: var(--forest-900);
+      color: var(--cream-50);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 52px;
+    }
+
+    .section-header--center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--ink-700);
+    }
+
+    .section--dark .section-lead {
+      color: rgba(251, 249, 244, 0.8);
+    }
+
+    /* ================= SOBRE ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .about-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .about-block h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: var(--forest-900);
+    }
+
+    .about-block p {
+      color: var(--ink-700);
+      font-size: 1.02rem;
+    }
+
+    .about-mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .mosaic-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: var(--forest-950);
+      position: relative;
+    }
+
+    .mosaic-card--offset {
+      margin-top: 38px;
+    }
+
+    .mosaic-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .mosaic-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .mosaic-card__cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 24px 16px 14px;
+      background: linear-gradient(transparent, rgba(15, 27, 18, 0.88));
+      color: var(--cream-50);
+      font-size: 0.82rem;
+    }
+
+    /* ================= PILARES ================= */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(251, 249, 244, 0.12);
+      border-radius: var(--radius-md);
+      padding: 34px 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 170, 99, 0.5);
+    }
+
+    .pillar-card__num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      color: var(--gold-400);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 12px;
+      color: var(--cream-50);
+    }
+
+    .pillar-card p {
+      font-size: 0.96rem;
+      color: rgba(251, 249, 244, 0.78);
+    }
+
+    /* ================= GALERIA ================= */
+    .gallery-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: var(--cream-100);
+      color: var(--ink-700);
+      border: 1px solid var(--cream-200);
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--forest-700);
+      color: var(--forest-900);
+    }
+
+    .filter-pill--active {
+      background: var(--forest-900);
+      color: var(--cream-50);
+      border-color: var(--forest-900);
+    }
+
+    .filter-pill span {
+      opacity: 0.7;
+      font-size: 0.8em;
+      margin-left: 4px;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 0 1 280px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--cream-200);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink-900);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--forest-700);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--forest-950);
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease, opacity 0.3s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .photo-card__overlay {
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(180deg, rgba(15, 27, 18, 0) 40%, rgba(15, 27, 18, 0.9) 100%);
+      color: var(--cream-50);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-card:hover .photo-card__overlay,
+    .photo-card:focus-visible .photo-card__overlay {
+      opacity: 1;
+    }
+
+    .photo-card__cat {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-400);
+      margin-bottom: 4px;
+    }
+
+    .photo-card__title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .gallery-more {
+      margin-top: 40px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= ENTREGAS ================= */
+    .deliveries-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .delivery-card {
+      background: #fff;
+      border: 1px solid var(--cream-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .delivery-card__media {
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--forest-900);
+    }
+
+    .delivery-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .delivery-card__body {
+      padding: 30px;
+    }
+
+    .delivery-card__meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-500);
+      margin-bottom: 8px;
+    }
+
+    .delivery-card h3 {
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+      color: var(--forest-900);
+    }
+
+    .delivery-card p {
+      color: var(--ink-700);
+      font-size: 0.98rem;
+    }
+
+    /* ================= EQUIPE ================= */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .team-card {
+      background: #fff;
+      border: 1px solid var(--cream-200);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .team-card__top {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .team-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--gold-400);
+      background: var(--forest-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-400);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+    }
+
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .team-card__name {
+      font-size: 1.95rem;
+      color: var(--forest-900);
+      margin-bottom: 4px;
+    }
+
+    .team-card__role {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold-500);
+    }
+
+    .team-card__bio {
+      color: var(--ink-700);
+      font-size: 0.97rem;
+    }
+
+    /* ================= TERRITÓRIO ================= */
+    .territory-box {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--forest-950);
+      color: var(--cream-50);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .territory-box__content {
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .territory-box__content h2 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      margin-bottom: 16px;
+    }
+
+    .territory-box__content p {
+      color: rgba(251, 249, 244, 0.84);
+      font-size: 1.02rem;
+    }
+
+    .territory-box__media {
+      min-height: 320px;
+      position: relative;
+    }
+
+    .territory-box__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background: var(--forest-950);
+      color: rgba(251, 249, 244, 0.78);
+      padding: 64px 0 36px;
+      border-top: 1px solid rgba(251, 249, 244, 0.08);
+    }
+
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(251, 249, 244, 0.12);
+    }
+
+    .footer__title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      color: var(--cream-50);
+      margin-bottom: 8px;
+    }
+
+    .footer__credits {
+      color: var(--gold-400);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .footer__bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: rgba(251, 249, 244, 0.55);
+    }
+
+    /* ================= LIGHTBOX ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 18, 12, 0.94);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: var(--cream-50);
+    }
+
+    .lightbox__inner {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+    }
+
+    .lightbox__img-wrap {
+      background: #080f0a;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 82vh;
+    }
+
+    .lightbox__img-wrap img {
+      max-height: 82vh;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .lightbox__info h3 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--cream-50);
+    }
+
+    .lightbox__info p {
+      color: rgba(251, 249, 244, 0.82);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .lightbox__meta {
+      font-size: 0.82rem;
+      color: var(--gold-400);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .lightbox__nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .lightbox__btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--cream-50);
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .lightbox__btn:hover {
+      background: var(--gold-400);
+      color: var(--forest-950);
+    }
+
+    .lightbox__close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--cream-50);
+      font-size: 1.4rem;
+      z-index: 105;
+    }
+
+    /* ================= RESPONSIVO ================= */
+    @media (max-width: 980px) {
+      .about-grid,
+      .territory-box,
+      .lightbox__inner {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .territory-box__content {
+        padding: 40px 28px;
+      }
+
+      .lightbox__img-wrap {
+        max-height: 58vh;
+      }
+
+      .lightbox__img-wrap img {
+        max-height: 58vh;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+
+      .pillars-grid,
+      .deliveries-grid,
+      .team-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mosaic-card--offset {
+        margin-top: 0;
+      }
+
+      .photo-card__overlay {
+        opacity: 1;
+        background: linear-gradient(180deg, rgba(15, 27, 18, 0) 52%, rgba(15, 27, 18, 0.88) 100%);
+      }
+
+      .team-card__top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .search-box {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <!-- NAVBAR -->
+    <header class="navbar" :class="{ 'navbar--scrolled': scrolled }">
+      <div class="container navbar__inner">
+        <a href="#topo" class="brand">
+          <!-- Emblema inspirado na capa do PDF -->
+          <svg class="brand__emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" stroke="#d4aa63" stroke-width="1.5" />
+            <path d="M22 22h20l-6 10h-8l-6-10Z" stroke="#fbf9f4" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M32 32v16M25 48h14" stroke="#fbf9f4" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M27 19c4-3 10-2 10 3 0 4-9 5-9 10 0 3 4 5 8 7" stroke="#d4aa63" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>Farmácia Ancestral</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#pilares">Saberes</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#entregas">Exposição</a></li>
+          <li><a href="#equipe">Equipe</a></li>
+          <li><a href="#territorio">Aldeia Mutum</a></li>
+        </ul>
+
+        <button class="menu-btn" @click="mobileMenu = true" aria-label="Abrir menu">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <!-- MENU MOBILE -->
+    <div v-if="mobileMenu" class="mobile-drawer">
+      <button class="mobile-drawer__close" @click="mobileMenu = false" aria-label="Fechar menu">✕</button>
+      <a href="#sobre" @click="mobileMenu = false">Sobre</a>
+      <a href="#pilares" @click="mobileMenu = false">Saberes</a>
+      <a href="#galeria" @click="mobileMenu = false">Galeria</a>
+      <a href="#entregas" @click="mobileMenu = false">Exposição</a>
+      <a href="#equipe" @click="mobileMenu = false">Equipe</a>
+      <a href="#territorio" @click="mobileMenu = false">Aldeia Mutum</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="topo" class="hero">
+      <img
+        class="hero__bg"
+        :src="capaHero.url_alta"
+        :alt="capaHero.titulo || 'Farmácia Ancestral'"
+        @error="onImgError($event, capaHero)"
+      />
+      <div class="hero__overlay"></div>
+
+      <div class="container hero__content">
+        <div class="hero__badge">Rio Gregório • Acre • Povo Yawanawá</div>
+        <h1 class="hero__title">{{ hero.titulo }}</h1>
+        <p class="hero__subtitle">{{ hero.subtitulo }}</p>
+        <p class="hero__text">{{ hero.texto }}</p>
+
+        <div class="hero__actions">
+          <a href="#galeria" class="btn btn--primary">
+            {{ hero.cta_texto || 'Conhecer o projeto' }} →
+          </a>
+          <a href="#sobre" class="btn btn--ghost">
+            Ler sobre a pesquisa
+          </a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <strong>{{ galeria.total || 96 }}</strong>
+            <span>Fotografias no acervo</span>
+          </div>
+          <div class="hero__stat">
+            <strong>15+ telas</strong>
+            <span>Exposição presencial gratuita</span>
+          </div>
+          <div class="hero__stat">
+            <strong>30 dias</strong>
+            <span>Duração prevista da mostra</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATUS DE SINCRONIZAÇÃO COM A PLANILHA -->
+    <div v-if="carregando || erroApi" class="status-banner">
+      <div class="container status-banner__inner">
+        <div v-if="carregando">
+          <span class="spinner"></span>
+          Sincronizando textos e acervo fotográfico com a planilha...
+        </div>
+        <div v-else-if="erroApi">
+          Não foi possível atualizar os dados da API agora ({{ erroApi }}). Exibindo estrutura base.
+        </div>
+        <button v-if="erroApi" class="btn btn--dark" style="padding: 6px 14px; font-size: 0.8rem;" @click="buscarDados()">
+          Tentar novamente
+        </button>
+      </div>
+    </div>
+
+    <!-- SOBRE & PROPÓSITO -->
+    <section id="sobre" class="section">
+      <div class="container about-grid">
+        <div class="about-blocks">
+          <div class="section-header" style="margin-bottom: 12px;">
+            <span class="eyebrow">Investigação Fotojornalística</span>
+            <h2 class="section-title">Cuidado, escuta comunitária e memória da floresta</h2>
+          </div>
+
+          <article v-for="bloco in secoes.sobre" :key="bloco.chave" class="about-block">
+            <span class="eyebrow" v-if="bloco.subtitulo">{{ bloco.subtitulo }}</span>
+            <h3>{{ bloco.titulo }}</h3>
+            <p>{{ bloco.texto }}</p>
+          </article>
+        </div>
+
+        <div class="about-mosaic">
+          <figure class="mosaic-card">
+            <img
+              :src="fotoSobre1.url_card"
+              :alt="fotoSobre1.titulo"
+              loading="lazy"
+              @error="onImgError($event, fotoSobre1)"
+            />
+            <figcaption class="mosaic-card__cap">{{ fotoSobre1.titulo }}</figcaption>
+          </figure>
+
+          <figure class="mosaic-card mosaic-card--offset">
+            <img
+              :src="fotoSobre2.url_card"
+              :alt="fotoSobre2.titulo"
+              loading="lazy"
+              @error="onImgError($event, fotoSobre2)"
+            />
+            <figcaption class="mosaic-card__cap">{{ fotoSobre2.titulo }}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PILARES -->
+    <section id="pilares" class="section section--dark">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow eyebrow--light">Fundamentos do Ensaio</span>
+          <h2 class="section-title">Como o projeto se sustenta</h2>
+          <p class="section-lead">
+            Uma ponte ética e estética entre os saberes botânicos e espirituais da floresta e o público urbano.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article v-for="(pilar, index) in secoes.pilares" :key="pilar.chave" class="pillar-card">
+            <div class="pillar-card__num">{{ pilar.subtitulo || ('0' + (index + 1)) }}</div>
+            <h3>{{ pilar.titulo }}</h3>
+            <p>{{ pilar.texto }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">{{ galeria.intro.subtitulo || 'Ensaio Documental' }}</span>
+          <h2 class="section-title">{{ galeria.intro.titulo || 'Narrativa Visual da Floresta' }}</h2>
+          <p class="section-lead">{{ galeria.intro.texto }}</p>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="filter-pills">
+            <button
+              class="filter-pill"
+              :class="{ 'filter-pill--active': categoriaAtiva === 'Todas' }"
+              @click="selecionarCategoria('Todas')"
+            >
+              Todas <span>({{ galeria.fotos.length }})</span>
+            </button>
+            <button
+              v-for="cat in galeria.resumoCategorias"
+              :key="cat.nome"
+              class="filter-pill"
+              :class="{ 'filter-pill--active': categoriaAtiva === cat.nome }"
+              @click="selecionarCategoria(cat.nome)"
+            >
+              {{ cat.nome }} <span>({{ cat.quantidade }})</span>
+            </button>
+          </div>
+
+          <div class="search-box">
+            <input
+              v-model.trim="buscaFoto"
+              type="search"
+              placeholder="Buscar por título ou descrição..."
+              aria-label="Buscar fotografias"
+            />
+          </div>
+        </div>
+
+        <div v-if="fotosVisiveis.length > 0" class="gallery-grid">
+          <article
+            v-for="(foto, idx) in fotosVisiveis"
+            :key="foto.id || idx"
+            class="photo-card"
+            tabindex="0"
+            @click="abrirLightbox(idx)"
+            @keydown.enter="abrirLightbox(idx)"
+          >
+            <img
+              :src="foto.url_card"
+              :alt="foto.titulo || foto.arquivo"
+              loading="lazy"
+              @error="onImgError($event, foto)"
+            />
+            <div class="photo-card__overlay">
+              <span class="photo-card__cat">{{ foto.categoria }}</span>
+              <h3 class="photo-card__title">{{ foto.titulo || foto.arquivo }}</h3>
+            </div>
+          </article>
+        </div>
+
+        <p v-else style="color: var(--ink-500); padding: 24px 0;">
+          Nenhuma fotografia encontrada para o filtro selecionado.
+        </p>
+
+        <div v-if="fotosFiltradas.length > limiteGaleria" class="gallery-more">
+          <button class="btn btn--dark" @click="limiteGaleria += 12">
+            Carregar mais fotografias ({{ fotosFiltradas.length - limiteGaleria }} restantes)
+          </button>
+          <button class="btn btn--ghost" style="color: var(--ink-900); border-color: var(--cream-200);" @click="limiteGaleria = fotosFiltradas.length">
+            Mostrar todas
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTREGAS / EXPOSIÇÃO & FOTOLIVRO -->
+    <section id="entregas" class="section section--cream">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Acesso Gratuito à Cultura</span>
+          <h2 class="section-title">Circulação, exposição e publicação</h2>
+          <p class="section-lead">
+            Iniciativas pensadas para democratizar o contato com a memória viva dos povos originários, sem fins comerciais.
+          </p>
+        </div>
+
+        <div class="deliveries-grid">
+          <article
+            v-for="(entrega, i) in secoes.entregas"
+            :key="entrega.chave"
+            class="delivery-card"
+          >
+            <div class="delivery-card__media">
+              <img
+                :src="i === 0 ? fotoEntrega1.url_card : fotoEntrega2.url_card"
+                :alt="entrega.titulo"
+                loading="lazy"
+                @error="onImgError($event, i === 0 ? fotoEntrega1 : fotoEntrega2)"
+              />
+            </div>
+            <div class="delivery-card__body">
+              <div class="delivery-card__meta">{{ entrega.subtitulo }}</div>
+              <h3>{{ entrega.titulo }}</h3>
+              <p>{{ entrega.texto }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPE -->
+    <section id="equipe" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">{{ secoes.equipe.intro.subtitulo || 'Quem Realiza' }}</span>
+          <h2 class="section-title">{{ secoes.equipe.intro.titulo || 'Equipe e Articulação Intercultural' }}</h2>
+          <p class="section-lead">{{ secoes.equipe.intro.texto }}</p>
+        </div>
+
+        <div class="team-grid">
+          <article v-for="membro in secoes.equipe.membros" :key="membro.chave" class="team-card">
+            <div class="team-card__top">
+              <div class="team-avatar">
+                <img
+                  v-if="membro.chave === 'equipe_erika'"
+                  :src="fotoErika.url_card"
+                  :alt="membro.titulo"
+                  loading="lazy"
+                  @error="onImgError($event, fotoErika)"
+                />
+                <span v-else>{{ iniciais(membro.titulo) }}</span>
+              </div>
+              <div>
+                <h3 class="team-card__name">{{ membro.titulo }}</h3>
+                <div class="team-card__role">{{ membro.subtitulo }}</div>
+              </div>
+            </div>
+            <p class="team-card__bio">{{ membro.texto }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERRITÓRIO -->
+    <section id="territorio" class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="territory-box">
+          <div class="territory-box__content">
+            <span class="eyebrow eyebrow--light">{{ secoes.territorio.subtitulo || 'Acre, Brasil' }}</span>
+            <h2>{{ secoes.territorio.titulo }}</h2>
+            <p>{{ secoes.territorio.texto }}</p>
+          </div>
+          <div class="territory-box__media">
+            <img
+              :src="fotoTerritorio.url_card"
+              :alt="secoes.territorio.titulo"
+              loading="lazy"
+              @error="onImgError($event, fotoTerritorio)"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__inner">
+          <div style="max-width: 620px;">
+            <div class="footer__title">{{ secoes.footer.titulo }}</div>
+            <div class="footer__credits">{{ secoes.footer.subtitulo }}</div>
+            <p>{{ secoes.footer.texto }}</p>
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="#topo" class="btn btn--ghost">Voltar ao topo ↑</a>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span>Farmácia Ancestral • Saberes de Cura da Floresta na Aldeia Mutum</span>
+          <span v-if="atualizadoEm">Dados sincronizados em {{ formatarData(atualizadoEm) }}</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL -->
+    <div v-if="lightboxIndex !== null && fotoAtualLightbox" class="lightbox" @click.self="fecharLightbox">
+      <button class="lightbox__close" @click="fecharLightbox" aria-label="Fechar">✕</button>
+
+      <div class="lightbox__inner">
+        <div class="lightbox__img-wrap">
+          <img
+            :src="fotoAtualLightbox.url_alta"
+            :alt="fotoAtualLightbox.titulo || fotoAtualLightbox.arquivo"
+            @error="onImgError($event, fotoAtualLightbox)"
+          />
+        </div>
+
+        <div class="lightbox__info">
+          <div class="lightbox__meta">
+            {{ fotoAtualLightbox.categoria }} • {{ lightboxIndex + 1 }} / {{ fotosVisiveis.length }}
+          </div>
+          <h3>{{ fotoAtualLightbox.titulo || fotoAtualLightbox.arquivo }}</h3>
+          <p>{{ fotoAtualLightbox.descricao || 'Registro documental do projeto Farmácia Ancestral.' }}</p>
+
+          <div class="lightbox__nav">
+            <button class="lightbox__btn" @click="navegarLightbox(-1)" aria-label="Anterior">←</button>
+            <button class="lightbox__btn" @click="navegarLightbox(1)" aria-label="Próxima">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const { createApp, ref, computed, onMounted, onUnmounted, watch } = Vue;
+
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzaeQCNobwOBoh1RpkSnkINMFOvQLGHA6GjvQpSITahwiwR3L_T2umHRIkHDopSEy8U/exec';
+
+    // Helpers de imagem curadas a partir dos IDs do projeto
+    function criarFotoRef(id, titulo) {
+      return {
+        id,
+        titulo,
+        url_card: `https://lh3.googleusercontent.com/d/${id}=w900`,
+        url_alta: `https://lh3.googleusercontent.com/d/${id}=w1920`,
+        url_fallback: `https://drive.google.com/thumbnail?id=${id}&sz=w1600`
+      };
+    }
+
+    createApp({
+      setup() {
+        const carregando = ref(true);
+        const erroApi = ref('');
+        const atualizadoEm = ref('');
+        const scrolled = ref(false);
+        const mobileMenu = ref(false);
+
+        const categoriaAtiva = ref('Todas');
+        const buscaFoto = ref('');
+        const limiteGaleria = ref(12);
+        const lightboxIndex = ref(null);
+
+        // Estrutura base (hidratada pela API ao carregar)
+        const secoes = ref({
+          hero: {
+            titulo: 'Farmácia Ancestral',
+            subtitulo: 'Saberes de Cura da Floresta na Aldeia Mutum',
+            texto: 'Uma investigação fotojornalística e documental sobre as práticas tradicionais de cura, o uso terapêutico de plantas medicinais, defumações e os saberes botânicos e espirituais preservados pelo povo Yawanawá no território do Rio Gregório, no Acre.',
+            cta_texto: 'Explorar o ensaio'
+          },
+          sobre: [
+            {
+              chave: 'sobre_projeto',
+              subtitulo: 'Sobre o projeto',
+              titulo: 'Memória viva, cuidado e permanência com a floresta',
+              texto: 'Conduzido pela fotógrafa Michelle Costa em articulação intercultural com a mediadora Erika Moura, o projeto Farmácia Ancestral registra com rigor ético, sensibilidade estética e escuta comunitária como esses conhecimentos ancestrais estruturam relações de cuidado, saúde e permanência com a floresta.'
+            },
+            {
+              chave: 'sobre_proposito',
+              subtitulo: 'Propósito',
+              titulo: 'Ampliar o acesso e fortalecer o respeito',
+              texto: 'Muito além do registro visual, a proposta pretende ampliar o acesso da sociedade à memória viva e à potência dos saberes indígenas, estimulando o respeito, a consciência ambiental e a valorização de modos de vida em sintonia com a natureza.'
+            }
+          ],
+          pilares: [
+            { chave: 'pilar_etica', subtitulo: '01', titulo: 'Rigor Ético e Escuta Comunitária', texto: 'Narrativa documental construída com respeito, sensibilidade estética e diálogo intercultural.' },
+            { chave: 'pilar_saberes', subtitulo: '02', titulo: 'Plantas Medicinais e Espiritualidade', texto: 'Registro das práticas tradicionais de cura, defumações, medicinas da floresta e saberes botânicos Yawanawá.' },
+            { chave: 'pilar_acesso', subtitulo: '03', titulo: 'Acesso Cultural Gratuito', texto: 'Exposição gratuita, mediação educativa e distribuição sem fins comerciais.' }
+          ],
+          entregas: [
+            {
+              chave: 'entrega_exposicao',
+              subtitulo: 'Mínimo de 15 fotografias em tela • 30 dias',
+              titulo: 'Exposição Presencial Gratuita',
+              texto: 'Mostra fotográfica gratuita durante 30 dias, com possibilidade de circulação em espaço cultural de Aracaju/SE, articulada a ações educativas e de mediação.'
+            },
+            {
+              chave: 'entrega_fotolivro',
+              subtitulo: 'Distribuição gratuita sem fins comerciais',
+              titulo: 'Fotolivro / Catálogo Impresso',
+              texto: 'Previsão de edição impressa gratuita destinada exclusivamente à distribuição sem fins comerciais, incluindo exemplares para o acervo da Funarte, bibliotecas públicas, escolas e espaços culturais.'
+            }
+          ],
+          equipe: {
+            intro: {
+              subtitulo: 'Quem realiza',
+              titulo: 'Equipe e Articulação Intercultural',
+              texto: 'O encontro entre fotografia documental e mediação intercultural para construir pontes entre saberes ancestrais e a sociedade.'
+            },
+            membros: [
+              {
+                chave: 'equipe_michelle',
+                titulo: 'Michelle Costa',
+                subtitulo: 'Direção Fotográfica e Produção Documental • Reverá Fotografias',
+                texto: 'Fotógrafa e idealizadora da Reverá Fotografias, atua há mais de dez anos na produção de registros fotográficos. No projeto Farmácia Ancestral, assume a direção fotográfica e a produção do ensaio documental.'
+              },
+              {
+                chave: 'equipe_erika',
+                titulo: 'Erika Moura',
+                subtitulo: 'Mediação Intercultural • Templo Kawá',
+                texto: 'Fundadora e idealizadora do Templo Kawá, desenvolve trabalho de mediação intercultural com vivências de imersão e dietas espirituais na Aldeia Mutum Yawanawá.'
+              }
+            ]
+          },
+          territorio: {
+            subtitulo: 'Acre, Brasil',
+            titulo: 'Aldeia Mutum • Território do Rio Gregório',
+            texto: 'Espaço de preservação cultural e espiritual do povo Yawanawá, onde o Centro de Dietas Espirituais e de Preservação dos Saberes Ancestrais mantém vivos os conhecimentos botânicos e práticas tradicionais de cura.'
+          },
+          footer: {
+            titulo: 'Farmácia Ancestral: Saberes de Cura da Floresta na Aldeia Mutum',
+            subtitulo: 'Michelle Costa (Reverá Fotografias) • Erika Moura (Templo Kawá)',
+            texto: 'Projeto fotojornalístico e documental dedicado ao registro ético, à memória viva e à valorização das tradições indígenas brasileiras.'
+          }
+        });
+
+        const galeria = ref({
+          intro: {
+            subtitulo: 'Ensaio Documental',
+            titulo: 'Narrativa Visual da Floresta',
+            texto: 'Uma narrativa visual sobre território, memória, cultura e a relação do povo Yawanawá com a sabedoria e curas da floresta.'
+          },
+          total: 0,
+          categorias: [],
+          resumoCategorias: [],
+          fotos: []
+        });
+
+        const hero = computed(() => secoes.value.hero || {});
+
+        // Fotos curadas escolhidas a partir do seu PDF
+        const escolherFotoPorId = (id, tituloFallback) => {
+          const encontrada = galeria.value.fotos.find(f => f.id === id);
+          return encontrada || criarFotoRef(id, tituloFallback);
+        };
+
+        const capaHero = computed(() =>
+          escolherFotoPorId('1AGUKEzL9jXNtD_Bmlev2kMRMrJR43auO', 'Bênção e cuidado na vivência')
+        );
+        const fotoSobre1 = computed(() =>
+          escolherFotoPorId('18_3yurleliaYN6_jhFWBbrOG11GYN6r6', 'Detalhe da aplicação ritual na pele')
+        );
+        const fotoSobre2 = computed(() =>
+          escolherFotoPorId('1sLjLTe1gqg717JJe5wPkdnuEWalywWHf', 'Infusões botânicas e garrafadas da floresta')
+        );
+        const fotoEntrega1 = computed(() =>
+          escolherFotoPorId('1vyu_P5Rw7L8oA_7r8IIgP6mahLrFc7sE', 'Banho de ervas e folhas da floresta')
+        );
+        const fotoEntrega2 = computed(() =>
+          escolherFotoPorId('1RO2n3Ap_1QDFLIPQnWs8wVV7BnXXRdBr', 'Pilão e pó da medicina ancestral')
+        );
+        const fotoErika = computed(() =>
+          escolherFotoPorId('1RkTXIDjLVYQi6pqv-ZtyBXXf6FD_FUdA', 'Erika Moura com adereços tradicionais')
+        );
+        const fotoTerritorio = computed(() =>
+          escolherFotoPorId('1XqR8-ULgxGMfLP9yphcX0fcAOGdmOC6T', 'Guardiãs às margens das águas')
+        );
+
+        // Filtros da galeria
+        const fotosFiltradas = computed(() => {
+          const termo = buscaFoto.value.toLowerCase();
+          return galeria.value.fotos.filter(foto => {
+            const bateCategoria =
+              categoriaAtiva.value === 'Todas' || foto.categoria === categoriaAtiva.value;
+            if (!bateCategoria) return false;
+            if (!termo) return true;
+
+            const textoAlvo = `${foto.titulo} ${foto.descricao} ${foto.categoria}`.toLowerCase();
+            return textoAlvo.includes(termo);
+          });
+        });
+
+        const fotosVisiveis = computed(() =>
+          fotosFiltradas.value.slice(0, limiteGaleria.value)
+        );
+
+        const fotoAtualLightbox = computed(() => {
+          if (lightboxIndex.value === null) return null;
+          return fotosVisiveis.value[lightboxIndex.value] || null;
+        });
+
+        function selecionarCategoria(cat) {
+          categoriaAtiva.value = cat;
+          limiteGaleria.value = 12;
+        }
+
+        function abrirLightbox(idx) {
+          lightboxIndex.value = idx;
+          document.body.style.overflow = 'hidden';
+        }
+
+        function fecharLightbox() {
+          lightboxIndex.value = null;
+          document.body.style.overflow = '';
+        }
+
+        function navegarLightbox(delta) {
+          const total = fotosVisiveis.value.length;
+          if (!total || lightboxIndex.value === null) return;
+          lightboxIndex.value = (lightboxIndex.value + delta + total) % total;
+        }
+
+        function onImgError(event, foto) {
+          const img = event.target;
+          if (!img.dataset.fallbackUsed && foto && foto.url_fallback) {
+            img.dataset.fallbackUsed = '1';
+            img.src = foto.url_fallback;
+          }
+        }
+
+        function iniciais(nome) {
+          return String(nome || 'FA')
+            .split(' ')
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(p => p[0].toUpperCase())
+            .join('');
+        }
+
+        function formatarData(iso) {
+          try {
+            return new Date(iso).toLocaleDateString('pt-BR', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric'
+            });
+          } catch (_) {
+            return '';
+          }
+        }
+
+        async function buscarDados() {
+          carregando.value = true;
+          erroApi.value = '';
+          try {
+            const resp = await fetch(API_URL, { method: 'GET' });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            if (!data.ok) throw new Error(data.erro || 'Resposta inválida da API');
+
+            if (data.secoes) {
+              secoes.value = {
+                ...secoes.value,
+                ...data.secoes
+              };
+            }
+
+            if (data.galeria) {
+              galeria.value = {
+                ...galeria.value,
+                ...data.galeria,
+                intro: data.galeria.intro || galeria.value.intro
+              };
+            }
+
+            if (data.seo && data.seo.titulo) {
+              document.title = data.seo.titulo;
+            }
+
+            atualizadoEm.value = data.atualizadoEm || '';
+          } catch (err) {
+            erroApi.value = err.message;
+          } finally {
+            carregando.value = false;
+          }
+        }
+
+        function onScroll() {
+          scrolled.value = window.scrollY > 40;
+        }
+
+        function onKeyDown(e) {
+          if (lightboxIndex.value === null) return;
+          if (e.key === 'Escape') fecharLightbox();
+          if (e.key === 'ArrowRight') navegarLightbox(1);
+          if (e.key === 'ArrowLeft') navegarLightbox(-1);
+        }
+
+        watch(buscaFoto, () => {
+          limiteGaleria.value = 12;
+        });
+
+        onMounted(() => {
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('keydown', onKeyDown);
+          buscarDados();
+        });
+
+        onUnmounted(() => {
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('keydown', onKeyDown);
+        });
+
+        return {
+          carregando,
+          erroApi,
+          atualizadoEm,
+          scrolled,
+          mobileMenu,
+          secoes,
+          hero,
+          galeria,
+          capaHero,
+          fotoSobre1,
+          fotoSobre2,
+          fotoEntrega1,
+          fotoEntrega2,
+          fotoErika,
+          fotoTerritorio,
+          categoriaAtiva,
+          buscaFoto,
+          limiteGaleria,
+          fotosFiltradas,
+          fotosVisiveis,
+          lightboxIndex,
+          fotoAtualLightbox,
+          selecionarCategoria,
+          abrirLightbox,
+          fecharLightbox,
+          navegarLightbox,
+          onImgError,
+          iniciais,
+          formatarData,
+          buscarDados
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
